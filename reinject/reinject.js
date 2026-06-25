@@ -32,7 +32,7 @@ module.exports = function (RED) {
             }
         });
         node.on('close', function () {
-            context.set(node.id, "");
+            context.set(node.id, undefined);
         });
     }
     RED.nodes.registerType("reinject", reinject);
