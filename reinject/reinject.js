@@ -16,13 +16,16 @@ module.exports = function (RED) {
         RED.nodes.createNode(this, config);
         let context = this.context().flow;
         let node = this;
-        context.set(node.id, "");
         node.on('input', function (msg) {
             try {
                 const keys = Object.keys(msg);
                 if (keys.length === 1) {
                     const savedMsg = context.get(node.id);
-                    node.send(savedMsg);
+                    if (savedMsg) {
+                        node.send(savedMsg);
+                    } else {
+                        node.warn("No message stored");
+                    }
                 } else {
                     context.set(node.id, msg);
                     node.send(msg);
